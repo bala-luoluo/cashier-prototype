@@ -158,7 +158,7 @@ function renderAdvances(){
   $$('[data-confirm-consumption]').forEach(b=>b.onclick=()=>confirmConsumption(b.dataset.confirmConsumption));
  }else renderRepaymentOrders();
  const tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('aria-label','消费结算订单类型');
- tabs.innerHTML=[['pending','待确认预定订单'],['repayment','结算订单']].map(([key,label])=>`<button type="button" data-settlement-tab="${key}" class="${consumptionSettlementTab===key?'active':''}" aria-pressed="${consumptionSettlementTab===key}">${label}</button>`).join('');
+ tabs.innerHTML=[['pending','待确认预定订单'],['repayment','垫付订单']].map(([key,label])=>`<button type="button" data-settlement-tab="${key}" class="${consumptionSettlementTab===key?'active':''}" aria-pressed="${consumptionSettlementTab===key}">${label}</button>`).join('');
  $('#main h2').after(tabs);tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{consumptionSettlementTab=b.dataset.settlementTab;filter={};render()});
 }
 function renderRepaymentOrders(){const all=db.consumptions.filter(o=>advancePrincipal(o)>0),rows=all.filter(o=>(!filter.id||o.id.includes(filter.id))&&(!filter.account||o.account.toLowerCase().includes(filter.account.toLowerCase()))&&(!filter.type||o.type===filter.type)&&(!filter.advanceType||advanceType(o)===filter.advanceType)&&(!filter.start||(o.date||o.start||'').slice(0,10)>=filter.start)&&(!filter.end||(o.date||o.start||'').slice(0,10)<=filter.end)&&(!filter.repaid||repaymentStatus(o)===filter.repaid));
